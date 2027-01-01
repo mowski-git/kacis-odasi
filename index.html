@@ -73,8 +73,13 @@ kbd{display:inline-block;min-width:13px;padding:0 6px;margin-right:4px;border:1p
 #end{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;animation:fade 1s both}@keyframes fade{from{opacity:0}}
 #end.win{background:radial-gradient(ellipse at 50% 42%,#4a3a1cdd,#05080df5 70%)}#end.lose{background:radial-gradient(ellipse at 50% 42%,#2a0d14e8,#030306fa 70%)}
 #ei{width:120px;height:1px;background:linear-gradient(90deg,#0000,var(--gold),#0000)}#end h2{font-size:clamp(38px,7vw,76px);letter-spacing:.22em;color:var(--gold)}#end.lose h2{color:#e8737c}#end p{color:var(--mute);margin:0}#end #eb{width:auto;padding-inline:42px}
-#mg{position:absolute;inset:0;z-index:4;cursor:grab;touch-action:none}#mg:active{cursor:grabbing}
+#mg{position:absolute;inset:0;z-index:4;cursor:pointer;touch-action:none}#mh{--p:0;position:absolute;bottom:calc(11vh + 38px);left:50%;width:92px;height:92px;margin-left:-46px;border-radius:50%;pointer-events:none;background:conic-gradient(var(--gold) calc(var(--p)*1%),#ffffff2e 0);display:grid;place-items:center;filter:drop-shadow(0 4px 18px #000)}
+#mh::before{content:'';position:absolute;inset:7px;border-radius:50%;background:#070b12e8}
+#mh kbd{position:relative;font:600 30px var(--num);width:46px;height:46px;display:grid;place-items:center;border:2px solid #f3efe6;border-radius:9px;box-shadow:0 4px 0 #f3efe666;animation:mhPulse 1.1s ease-in-out infinite}
+#mh.on kbd{animation:none;transform:translateY(3px);box-shadow:0 1px 0 #f3efe666}#mh.done kbd{animation:none;border-color:var(--gold);color:var(--gold)}
+@keyframes mhPulse{50%{transform:translateY(3px);box-shadow:0 1px 0 #f3efe666}}
 #w.lk #bot,#w.lk #hud,#w.lk #hb,#w.lk #sb,#w.lk #msg,#w.lk #x,#w.lk #br .none,#w.lk #lvp{visibility:hidden}
+#ver{font-size:11px;letter-spacing:.2em;opacity:.55;margin-top:10px}
 #mg .top{position:absolute;top:82px;left:0;right:0;display:flex;justify-content:center;gap:clamp(12px,3vw,38px);pointer-events:none;font:500 12px var(--num);letter-spacing:.28em;text-transform:uppercase;text-shadow:0 1px 8px #000}
 #mgs span{margin:0 clamp(6px,1.4vw,18px);padding-bottom:7px;border-bottom:1px solid var(--line);color:var(--mute)}#mgs span.on{color:var(--ink);border-color:var(--gold)}#mgs span.done{color:var(--gold);border-color:#d8b77855}
 #mm{position:absolute;bottom:11vh;left:0;right:0;margin:0;text-align:center;font-size:17px;text-shadow:0 2px 10px #000,0 0 26px #000;pointer-events:none}
@@ -120,7 +125,7 @@ input[type=range]{margin:0}
 <body>
 <div id="sp" role="status" style="position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px;text-align:center;background:radial-gradient(ellipse at 50% 120%,#12324a 0,#05080d 65%);transition:opacity .5s">
 <style>#sp small{letter-spacing:.62em;text-indent:.62em;color:#d8b778;font:500 13px Cinzel,Georgia,serif}#sp h1{font:500 clamp(34px,9vw,68px)/1 Cinzel,Georgia,serif;letter-spacing:.1em;margin:10px 0 38px}#sp .t{width:min(420px,80vw);height:4px;background:#f3efe624;overflow:hidden;position:relative}#sp .f{position:absolute;inset:0;background:linear-gradient(90deg,#9a7a45,#f0d69c);transform-origin:left;transform:scaleX(.03);transition:transform .6s ease-out}#sp .g{position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,#0000,#fff9,#0000);animation:spg 1.3s linear infinite}@keyframes spg{from{transform:translateX(-110%)}to{transform:translateX(440%)}}#sp p{margin:16px 0 0;color:#f3efe6ad;font-size:13px;letter-spacing:.14em}</style>
-<small>ESCAPE THE</small><h1>ROOOOM</h1><div class="t"><div class="f" id="spf"></div><div class="g"></div></div><p><span id="spt">Oyun indiriliyor…</span> <b id="spn">%3</b></p></div>
+<small>ESCAPE THE</small><h1>ROOOOM</h1><div class="t"><div class="f" id="spf"></div><div class="g"></div></div><p><span id="spt">Oyun indiriliyor…</span> <b id="spn">%3</b></p><p style="position:absolute;bottom:14px;font-size:11px;opacity:.6">Sürüm 1.0.4</p></div>
 <script>window.boot=(p,t)=>{const g=i=>document.getElementById(i);g('spf').style.transform='scaleX('+p/100+')';g('spn').textContent='%'+p;if(t)g('spt').textContent=t};
 window.onerror=()=>{const e=document.getElementById('spt');if(e&&!window.booted)e.textContent='Yüklenemedi. Sayfayı yenile.'};</script>
 <div id="w">
@@ -134,8 +139,8 @@ window.onerror=()=>{const e=document.getElementById('spt');if(e&&!window.booted)
 <div id="pad"><button data-k="KeyA">◀</button><button data-k="KeyW">▲</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button><button data-k="ShiftLeft">Koş</button><button data-k="KeyC">Dal</button><button data-k="Space">Yüksel</button><button id="use">Al / At (E)</button></div>
 <div id="join"><h1><small>ESCAPE THE</small>ROOOOM</h1><p>Oda kur ya da arkadaşının odasına gir.</p>
 <input id="rn" inputmode="numeric" maxlength="6" placeholder="Oda numarası"><input id="rp" type="password" maxlength="20" placeholder="Oda şifresi" style="margin-top:8px">
-<button id="mk">Oda aç</button><button id="jn">Odaya gir</button><p id="je"></p><button id="hq">Grafik: Yüksek</button> <button id="mu">Ses açık</button></div>
-<div id="mg" hidden><div class="top" id="mgs"></div><p id="mm"></p><button id="mx">Vazgeç (Esc)</button></div>
+<button id="mk">Oda aç</button><button id="jn">Odaya gir</button><p id="je"></p><button id="hq">Grafik: Yüksek</button> <button id="mu">Ses açık</button><p id="ver">Sürüm 1.0.4</p></div>
+<div id="mg" hidden><div class="top" id="mgs"></div><div id="mh"><kbd>E</kbd></div><p id="mm"></p><button id="mx">Vazgeç (Esc)</button></div>
 <div id="bars" hidden><p id="cap"></p></div>
 <div id="menu" hidden><div class="col"><h1><small>ESCAPE THE</small>ROOOOM</h1>
 <p id="info">Çöpleri temizle, anahtarı bul, kapının önünü aç ve kaç. Yerdeki parlayan güçleri kap.</p>
@@ -465,7 +470,7 @@ const bow=new T3.Group();bow.position.z=.222;bow.rotation.y=H;g.add(bow);part3(b
 for(let i=0;i<4;i++){const a=i*H+H/2;part3(bow,new T3.TorusGeometry(.0105,.003,8,18),gold,Math.cos(a)*.022,Math.sin(a)*.022,0)}for(let i=0;i<3;i++){const a=[H,-H,Math.PI][i];part3(bow,new T3.SphereGeometry(.0085,10,8),gold,Math.cos(a)*.047,Math.sin(a)*.047,0)}
 // diş: yandan profil
 const bit=()=>{const s=new T3.Shape();s.moveTo(.008,0);for(const[z,y]of[[.008,-.05],[.022,-.05],[.022,-.032],[.031,-.032],[.031,-.044],[.042,-.044],[.042,-.024],[.052,-.024],[.052,-.05],[.066,-.05],[.066,0]])s.lineTo(z,y);const m=new T3.Mesh(extr(s,.006,.0018),gold);m.rotation.y=-H;m.position.x=.003;m.castShadow=true;g.add(m);return m};
-g.userData.bit=bit();const m=bit();m.rotation.set(0,-H,0);m.scale.y=-1;m.visible=false;g.userData.mirror=m;return g}
+g.userData.bit=bit();return g}
 function buildLock(){const h=C.size/2,gold=metalM(0xb8913e,.34),steel=metalM(0xc9ced4,.3),black=new T3.MeshBasicMaterial({color:0x000000}),dk=metalM(0x3a3228,.5);
 const root=new T3.Group();root.position.set(.4,-.1,.14);door.add(root);
 part3(root,box(.13,.32,.11),dk,0,-.01,-.03).castShadow=false;
@@ -480,41 +485,34 @@ const fill2=new T3.PointLight(0xfff1dc,0,2.2,2);scene.add(fill2);
 const key=keyModel(),hold=new T3.Group(),hand=new T3.Group();key.visible=false;scene.add(key);scene.add(hold);hold.add(hand);hold.visible=false;
 for(const m of add2(hand,'hand'))m.castShadow=false;const armMat=new T3.MeshStandardMaterial({vertexColors:true,color:LOOK[ch][vr][0],roughness:.88}),arm=makeArm(armMat);arm.visible=false;scene.add(arm);
 lockHW={root,cyl:cyl2,lever,exit,sun,fill:fill2,key,hold,hand,arm,L:new T3.Vector3(.4,.995,-h+.14+.14+.057),closed:door.position.clone(),open:0}}
-const STEPS=['Anahtarı çıkar','Dişleri aşağı çevir','Deliğe sok','Çevir'];
-const HINT=['','Fareyi sağa sola oynat, dişler aşağı bakınca tıkla.','Anahtarı deliğe hizala, sonra basılı tut.','Basılı tutup sağa aşağı sürükle.',''];
-function lkMsg(t){if(LK){LK.msg=t||HINT[LK.st];$('mm').textContent=LK.msg}}
-function lkStep(st,msg){LK.st=st;LK.t=performance.now();LK.down=false;[...$('mgs').children].forEach((e,i)=>e.className=i<st?'done':i===st?'on':'');lkMsg(msg)}
-function openKey(){MG=LK={st:0,t:performance.now(),nx:.5,ny:.5,off:1.7+Math.random()*3,th:0,ins:0,turn:0,jolt:0,down:false,px:0,py:0,click:0,msg:''};LK.th=LK.off;
-keys={};document.exitPointerLock?.();$('mg').hidden=false;W.classList?.add('lk');$('mgs').textContent='';STEPS.forEach(s=>{const e=document.createElement('span');e.textContent=s;$('mgs').append(e)});lkStep(0);snd(300,.25,'noise',.1)}
+const STEPS=['Anahtarı sok','Çevir'];
+const INSERT_S=.9,TURN_S=1.3;
+function lkStep(st){LK.st=st;LK.t=performance.now();[...$('mgs').children].forEach((e,i)=>e.className=i<st-2?'done':i===st-2?'on':'')}
+function lkUi(){const l=LK,p=l.st===4?1:(l.ins*INSERT_S+l.turn*TURN_S)/(INSERT_S+TURN_S),el=$('mh');
+el.style.setProperty('--p',(p*100).toFixed(1));el.className=l.st===4?'done':l.down?'on':'';
+const t=l.st===4?'Kilit açıldı.':l.down?(l.st===3?'Çevriliyor… bırakma':'Anahtar giriyor… bırakma'):p>0?'Devam etmek için E tuşunu basılı tut':'E tuşunu basılı tut';
+if(l.msg!==t){l.msg=t;$('mm').textContent=t}}
+function openKey(){const held=!!keys.KeyE;MG=LK={st:0,t:performance.now(),ins:0,turn:0,down:held,click:0,msg:''};
+keys={};document.exitPointerLock?.();$('mg').hidden=false;W.classList?.add('lk');$('mgs').textContent='';STEPS.forEach(s=>{const e=document.createElement('span');e.textContent=s;$('mgs').append(e)});lkStep(0);lkUi();snd(300,.25,'noise',.1)}
 function closeKey(){MG=LK=null;$('mg').hidden=true;W.classList?.remove('lk');ren.domElement.style.filter='';if(lockHW){lockHW.key.visible=lockHW.hold.visible=lockHW.arm.visible=false;lockHW.fill.intensity=0;lockHW.cyl.rotation.z=0;lockHW.lever.rotation.z=0}}
-function mgMove(nx,ny){if(!LK)return;const l=LK;l.nx=nx;l.ny=ny;
-if(l.st===1)l.th=l.off+(nx-.5)*9;
-if(l.st===3&&l.down){const d=Math.max(0,(ny-l.py)*1.1+(nx-l.px)*.7);l.turn=Math.min(1,l.turn+d*2.4);l.px=nx;l.py=ny}}
-const aimOff=(now)=>{const l=LK,a=.0016+(1-air)*.007+l.jolt*.012;return[(l.nx-.5)*.2+a*(Math.sin(now/71)+.6*Math.sin(now/43)),(.5-l.ny)*.13+a*(Math.cos(now/63)+.6*Math.sin(now/37))]};
-function mgDown(){if(!LK)return;const l=LK,now=performance.now();l.down=true;l.px=l.nx;l.py=l.ny;
-if(l.st===1){lkStep(2);snd(350,.12,'sine',.1)}
-else if(l.st===2){l.down=true;const[dx,dy]=aimOff(now);
-if(Math.hypot(dx,dy)>.02){l.jolt=1;l.down=false;lkMsg('Iskaladın, anahtar kilide çarptı.');snd(1400,.12,'sine',.12);snd(240,.12,'noise',.1)}
-else if(Math.cos(l.th)<.9){l.jolt=1.4;l.off=l.th-(l.nx-.5)*9+1.2+Math.random()*3;l.ins=0;lkStep(1,'Girmiyor, yönü ters. Tekrar çevir.');snd(180,.3,'sine',.2)}}}
+function mgDown(){if(LK&&LK.st<4)LK.down=true}
 function mgUp(){if(LK)LK.down=false}
 function drawKey(now,lv){
 if(won&&!winT)winT=now;
 if(lockHW&&door.parent===scene){const k=winT?ease((now-winT-900)/1500):0,a=-1.95*k,c=lockHW.closed;door.position.set(c.x-.6+Math.cos(a)*.6,c.y,c.z-Math.sin(a)*.6);door.rotation.y=a;lockHW.exit.visible=!!winT;lockHW.sun.intensity=1.1*k;if(winT)lockHW.lever.rotation.z=.6*ease((now-winT-450)/350)}
 if(!LK)return;if(lost||faint&&!won){closeKey();return}
-const l=LK,H=lockHW,dt=Math.min(.05,(now-(l.last||now))/1000);l.last=now;l.jolt*=Math.pow(.9,dt*60);const el=(now-l.t)/1000,L=H.L,[ax,ay]=aimOff(now),wet=lv>L.y-.05;
-let kx=L.x,ky=L.y,kz=L.z+.075,roll=l.th,vis=true;
-if(l.st===0){const k=ease(el/.9);kx=L.x+.16*(1-k);ky=L.y-.38*(1-k)+.02*(1-k);kz=L.z+.075+.12*(1-k);if(el>1)lkStep(1)}
-else if(l.st===1){kx+=ax*.12;ky+=ay*.12}
-else if(l.st===2){kx+=ax*(1-l.ins);ky+=ay*(1-l.ins);
-if(l.down&&Math.hypot(ax,ay)<.028&&Math.cos(l.th)>.9){l.ins=Math.min(1,l.ins+dt*1.7);if(l.ins>=1){lkStep(3);snd(520,.14,'noise',.16);snd(300,.2,'sine',.12)}}else l.ins=Math.max(0,l.ins-dt*2);
-kz=L.z+.075-.135*ease(l.ins);roll=l.th*(1-ease(l.ins*3))+Math.atan2(Math.sin(l.th),Math.cos(l.th))*0}
-else if(l.st===3){kz=L.z-.06;if(!l.down)l.turn=Math.max(0,l.turn-dt*.9);roll=-l.turn*1.57;kx+=ax*.012;ky+=ay*.012;
+const l=LK,H=lockHW,dt=Math.min(.1,(now-(l.last||now))/1000);l.last=now;const el=(now-l.t)/1000,L=H.L,wet=lv>L.y-.05;
+let kx=L.x,ky=L.y,kz=L.z+.075,roll=0,vis=true;
+if(l.st===0){const k=ease(el/.7);kx=L.x+.16*(1-k);ky=L.y-.36*(1-k);kz=L.z+.075+.12*(1-k);if(el>.75)lkStep(2)}
+else if(l.st===2){if(l.down)l.ins=Math.min(1,l.ins+dt/INSERT_S);kz=L.z+.075-.135*ease(l.ins);
+if(l.ins>=1){lkStep(3);snd(520,.14,'noise',.16);snd(300,.2,'sine',.12)}}
+else if(l.st===3){if(l.down)l.turn=Math.min(1,l.turn+dt/TURN_S);kz=L.z-.06;roll=-l.turn*1.57;
 const n=l.turn*3|0;if(n>l.click){snd(700,.07,'noise',.14)}l.click=n;
-if(l.turn>=1){won=true;winT=now;lkStep(4,'Kilit açıldı.');snd(120,.35,'noise',.35);snd(90,.5,'sine',.3);setTimeout(()=>snd(160,1.4,'noise',.18),900);publish()}}
+if(l.turn>=1){won=true;winT=now;lkStep(4);snd(120,.35,'noise',.35);snd(90,.5,'sine',.3);setTimeout(()=>snd(160,1.4,'noise',.18),900);publish()}}
 else{kz=L.z-.06;roll=-1.57;vis=el<1.1}
+lkUi();
 H.cyl.rotation.z=l.st>=3?(l.st===4?-1.57:-l.turn*1.57):0;
 H.key.visible=vis;H.key.position.set(kx,ky,kz);H.key.rotation.z=roll;
-const mir=wet&&(l.st===1||l.st===2);H.key.userData.mirror.visible=mir;
 H.hold.visible=l.st<4||el<.55;const away=l.st===4?ease(el/.55):0;H.hold.position.set(kx+.012+away*.16,ky-.012-away*.2,kz+.232+away*.1);H.hold.rotation.set(0,0,Math.sin(roll)*.45);
 H.hand.position.set(.028,-.035,.085);H.hand.rotation.set(.15,.35,-1.15);H.hand.scale.setScalar(.8);
 H.arm.visible=H.hold.visible;if(H.arm.visible){H.hold.updateMatrixWorld(true);H.arm.material.color.setHex(vmLook().sleeve);const W=new T3.Vector3(0,0,.033).applyMatrix4(H.hand.matrixWorld),back=new T3.Vector3(0,0,1).transformDirection(H.hand.matrixWorld);bendArm(H.arm,new T3.Vector3(L.x+.42+away*.2,L.y-.5-away*.2,L.z+.62),W,back,1,.8)}
@@ -1570,7 +1568,7 @@ if(VA)return vmLabel();
 if(performance.now()<noteT)return note;
 if(carryBag)return'[E] ya da tık basılı tut: poşeti fırlat';if(carryBin)return(holdGrab?'Tuşu bırakınca kutu yere iner':'[R] ya da [E]: kutuyu bırak')+' · yerini bakışınla seç';
 if(o===bin){const p=binHolder();return p?pname(p)+' kutuyu taşıyor':fill>=CAP?(bag.length?'Elin dolu · [G] eşyaları bırak, sonra poşeti al':'[E] Dolu kutuyu poşetle · [R] taşı'):bag.length?'[E] '+bag.length+' eşyayı at · [R] kutuyu taşı':'[R] ya da [E] basılı tut: kutuyu taşı'}
-if(o===door)return!hasKey?'Kapı kilitli':blocked()?'Önünde '+blocked()+' eşya var':'[E] Kilidi aç';
+if(o===door)return!hasKey?'Kapı kilitli':blocked()?'Önünde '+blocked()+' eşya var':'[E] basılı tut: Kapıyı aç';
 if(o===keyM)return'[E] ANAHTARI AL';
 if(u?.fz!==undefined)return'[E] '+(curMap===4?['Şalter (1. adım)','Vana (2. adım)'][u.fz]:MAPS[curMap].pn);
 if(o===pipeHit)return tapes?'[E] Boruyu bantla':'Patlak boru · bant gerekli';
@@ -1646,8 +1644,7 @@ adopt({id:ver(),s:Math.random()*1e9|0,n:Math.max(2,p.length),p,mp:selMap});publi
 function looks(){$('looks').textContent='';[0,1].forEach(v=>{const b=document.createElement('button');b.innerHTML=`<img alt="${CH[ch][0]} ${GENDER[v]}" src="${pics.full?.[ch]?.[v]||''}"><span>${GENDER[v]}</span>`;b.className=v===vr?'s':'';b.onclick=()=>{vr=v;faces();looks();who();publish()};$('looks').append(b)});$('cd').innerHTML=`<b>${CH[ch][0]}</b> ${CH[ch][1]}`}
 function faces(){[...$('chars').children].forEach((e,j)=>{e.className=j===ch?'s':'';e.innerHTML=`<img alt="" src="${pics.bust?.[j]?.[vr]||''}"><b>${CH[j][0]}</b>`})}
 $('use').onpointerdown=()=>useDown('T');$('mx').onclick=closeKey;
-const mpos=e=>mgMove(e.clientX/innerWidth,e.clientY/innerHeight);
-$('mg').onpointermove=mpos;$('mg').onpointerdown=e=>{if(e.target.id==='mx'||e.button)return;$('mg').setPointerCapture?.(e.pointerId);mpos(e);mgDown()};$('mg').onpointerup=$('mg').onpointercancel=()=>mgUp();$('mg').oncontextmenu=e=>e.preventDefault();
+$('mg').onpointerdown=e=>{if(e.target.id==='mx'||e.button)return;$('mg').setPointerCapture?.(e.pointerId);mgDown()};$('mg').onpointerup=$('mg').onpointercancel=()=>mgUp();$('mg').oncontextmenu=e=>e.preventDefault();
 function enter(no,pw){if(!/^\d{3,6}$/.test(no)||pw.length<3){$('je').textContent='Numara 3-6 rakam, şifre en az 3 karakter olmalı.';return}
 let x=2166136261;for(const c of no+'|'+pw)x=Math.imul(x^c.charCodeAt(0),16777619);RK=(x>>>0).toString(36);ROOM=no;G=null;rd=false;$('join').hidden=true;$('menu').hidden=false;snd(440,.2,'sine',.15);who();publish()}
 $('mk').onclick=()=>{const no=$('rn').value||String(1000+Math.random()*9000|0);$('rn').value=no;enter(no,$('rp').value)};
@@ -1657,9 +1654,9 @@ const muLbl=()=>$('mu').textContent=muted?'Ses kapalı':'Ses açık';muLbl();
 $('mu').onclick=()=>{muted=!muted;muLbl();save();if(G&&!over())say(muted?'Ses kapalı.':'Ses açık.')};
 $('hq').onclick=()=>{low=!low;PR=low?Math.min(.75,maxPR()):maxPR();ren.setPixelRatio(PR);ren.shadowMap.enabled=!low;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true});$('hq').textContent='Grafik: '+(low?'Düşük':'Yüksek');try{low?localStorage.setItem('etrLow','1'):localStorage.removeItem('etrLow')}catch(_){}};$('eb').onclick=()=>{$('end').hidden=true;$('menu').hidden=false;who();publish()};$('s0').onclick=ability;$('s1').onclick=()=>use(0);$('s2').onclick=()=>use(1);$('s3').onclick=()=>lvT=performance.now()<lvT?0:performance.now()+6000;
 CH.forEach((c,i)=>{const b=document.createElement('button');b.title=c[1];b.onclick=()=>{ch=i;faces();looks();who();publish()};$('chars').append(b)});
-onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(MG){e.preventDefault();if(e.code==='Escape')closeKey();return}if(G&&!$('set').hidden&&e.code!=='KeyM')return;if(G&&!$('help').hidden&&/^(Key[EQRFXL]|Digit[12])$/.test(e.code))return;keys[e.code]=1;if(e.code==='KeyE'&&!e.repeat)useDown('E');if(e.code==='KeyQ')ability();if(e.code==='Digit1')use(0);if(e.code==='Digit2')use(1);if(e.code==='KeyH'&&!e.repeat&&G&&$('end').hidden)help($('help').hidden);if(e.code==='KeyF'&&!e.repeat&&carryBag)startThrow();if(e.code==='KeyR'&&!e.repeat)dragToggle();if(e.code==='KeyG'&&!e.repeat)vmDrop();if(e.code==='KeyM'&&!e.repeat)$('mu').onclick();if(e.code==='KeyL'&&!e.repeat)$('s3').onclick();if(e.code==='KeyX'&&!e.repeat&&playing()&&slots.shift())say('Yetenek bırakıldı.');if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()};
+onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(MG){e.preventDefault();if(e.code==='Escape')closeKey();else if(e.code==='KeyE'||e.code==='Space')mgDown();return}if(G&&!$('set').hidden&&e.code!=='KeyM')return;if(G&&!$('help').hidden&&/^(Key[EQRFXL]|Digit[12])$/.test(e.code))return;keys[e.code]=1;if(e.code==='KeyE'&&!e.repeat)useDown('E');if(e.code==='KeyQ')ability();if(e.code==='Digit1')use(0);if(e.code==='Digit2')use(1);if(e.code==='KeyH'&&!e.repeat&&G&&$('end').hidden)help($('help').hidden);if(e.code==='KeyF'&&!e.repeat&&carryBag)startThrow();if(e.code==='KeyR'&&!e.repeat)dragToggle();if(e.code==='KeyG'&&!e.repeat)vmDrop();if(e.code==='KeyM'&&!e.repeat)$('mu').onclick();if(e.code==='KeyL'&&!e.repeat)$('s3').onclick();if(e.code==='KeyX'&&!e.repeat&&playing()&&slots.shift())say('Yetenek bırakıldı.');if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault()};
 {const base=onkeydown;onkeydown=e=>{base(e);ownKeys(e)}}
-onkeyup=e=>{keys[e.code]=0;if(e.code==='KeyE')useUp('E');if(e.code==='KeyF'||e.code==='KeyE')throwIt()};window.onpointerup=e=>{if(e?.button)return;useUp('M');useUp('T');throwIt()};onblur=()=>{keys={};ptr=null;chargeT=0;useUp(holdKey)};
+onkeyup=e=>{keys[e.code]=0;if(e.code==='KeyE'||e.code==='Space')mgUp();if(e.code==='KeyE')useUp('E');if(e.code==='KeyF'||e.code==='KeyE')throwIt()};window.onpointerup=e=>{if(e?.button)return;mgUp();useUp('M');useUp('T');throwIt()};onblur=()=>{mgUp();keys={};ptr=null;chargeT=0;useUp(holdKey)};
 let ptr=null;const cv=ren.domElement;
 const look=(x,y)=>{yaw-=x*.0028*SENS;pitch=Math.max(-1.35,Math.min(1.25,pitch-y*.0028*SENS))};
 // bazı tarayıcılar kilitli farede tek karede dev sıçrama gönderiyor: onları yok say
